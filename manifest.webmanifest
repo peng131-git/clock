@@ -1,0 +1,19 @@
+{
+  "name": "小番茄時鐘",
+  "short_name": "小番茄",
+  "description": "專注、短休息與長休息循環的小番茄時鐘 app。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#eaf5ff",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "assets/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

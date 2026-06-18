@@ -1,0 +1,19 @@
+{
+  "name": "黃色番茄時鐘",
+  "short_name": "黃色番茄",
+  "description": "明亮黃色主題的專注、短休息與長休息番茄時鐘。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fff9dc",
+  "theme_color": "#f6c744",
+  "icons": [
+    {
+      "src": "assets/yellow-tomato.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

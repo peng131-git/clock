@@ -4,3 +4,6 @@ node_modules
 .DS_Store
 npm-debug.log*
 Pomodor/
+yellow-pomodoro-android/.gradle/
+yellow-pomodoro-android/local.properties
+yellow-pomodoro-android/**/build/

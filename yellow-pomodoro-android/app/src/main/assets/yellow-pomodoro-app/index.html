@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>黃色番茄時鐘</title>
+    <meta name="theme-color" content="#f6c744" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="黃色番茄時鐘" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/yellow-tomato.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/yellow-tomato.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="黃色番茄時鐘">
+      <section class="timer-stage">
+        <header class="topbar">
+          <div class="brand">
+            <img class="brand-mark" src="assets/yellow-tomato.svg" alt="" />
+            <div>
+              <h1>黃色番茄時鐘</h1>
+              <p id="statusText">準備開始專注</p>
+            </div>
+          </div>
+
+          <div class="daily-chip" aria-label="今日完成">
+            <span>今日完成</span>
+            <strong id="completedCount">0</strong>
+          </div>
+        </header>
+
+        <div class="mode-tabs" role="tablist" aria-label="計時模式">
+          <button class="mode-tab is-active" type="button" role="tab" aria-selected="true" data-mode="focus">專注</button>
+          <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="short">短休息</button>
+          <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="long">長休息</button>
+        </div>
+
+        <div class="timer-wrap" aria-live="polite">
+          <svg class="progress-ring" viewBox="0 0 300 300" aria-hidden="true">
+            <circle class="ring-track" cx="150" cy="150" r="128"></circle>
+            <circle class="ring-progress" cx="150" cy="150" r="128"></circle>
+          </svg>
+          <div class="timer-face">
+            <span id="modeLabel">專注</span>
+            <strong id="timeDisplay">25:00</strong>
+            <small id="roundDisplay">第 1 顆黃色番茄</small>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="計時控制">
+          <button class="button button-primary" id="startPauseBtn" type="button">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            </span>
+            <span>開始</span>
+          </button>
+          <button class="button button-secondary" id="resetBtn" type="button">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66" /><path d="M20 4v6h-6" /></svg>
+            </span>
+            <span>重設</span>
+          </button>
+          <button class="button button-secondary" id="skipBtn" type="button">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path class="filled-icon" d="M5 5v14l9-7z" /><path d="M19 5v14" /></svg>
+            </span>
+            <span>跳過</span>
+          </button>
+        </div>
+      </section>
+
+      <aside class="settings-panel" aria-label="設定">
+        <div class="next-card">
+          <span>下一段</span>
+          <strong id="nextMode">短休息</strong>
+        </div>
+
+        <form class="settings-form" id="settingsForm">
+          <label>
+            <span>專注分鐘</span>
+            <input id="focusInput" type="number" min="1" max="120" value="25" />
+          </label>
+          <label>
+            <span>短休息</span>
+            <input id="shortInput" type="number" min="1" max="60" value="5" />
+          </label>
+          <label>
+            <span>長休息</span>
+            <input id="longInput" type="number" min="1" max="90" value="15" />
+          </label>
+          <label>
+            <span>長休息週期</span>
+            <input id="longEveryInput" type="number" min="2" max="12" value="4" />
+          </label>
+        </form>
+
+        <div class="switches">
+          <label class="switch-row">
+            <input id="autoStartInput" type="checkbox" />
+            <span>自動開始</span>
+          </label>
+          <label class="switch-row">
+            <input id="soundInput" type="checkbox" checked />
+            <span>提示音</span>
+          </label>
+        </div>
+
+        <button class="install-button" id="installBtn" type="button" hidden>安裝 App</button>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
